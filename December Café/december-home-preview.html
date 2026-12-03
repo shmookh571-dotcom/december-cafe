@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="December Café — specialty coffee, fresh bakes and a warm, cozy corner.">
+  <title>December Café | Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+/* ==========================================================
+   December Café — shared stylesheet (use on ALL pages)
+   THREE-COLOR THEME ONLY: Beige • Brown • Burgundy
+   (shades/tints of these three are used for depth)
+   Reusable classes: .container .btn .card .form table
+   header.site-header / footer.site-footer / .section-title
+   ========================================================== */
+:root {
+  --beige: #F3E6D3;        /* 1) BEIGE */
+  --beige-light: #FAF3E8;
+  --beige-deep: #E4D0B2;
+  --brown: #5B3A29;        /* 2) BROWN */
+  --brown-deep: #3A2318;
+  --burgundy: #7B1E2E;     /* 3) BURGUNDY */
+  --burgundy-deep: #5A1421;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+  background: var(--beige-light);
+  color: var(--brown-deep);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+img, svg { max-width: 100%; display: block; }
+a { color: var(--burgundy); }
+a:hover { color: var(--burgundy-deep); }
+:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 3px; }
+
+h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; line-height: 1.2; color: var(--brown); }
+h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); margin-bottom: .75rem; }
+h3 { font-size: 1.3rem; margin-bottom: .4rem; }
+
+.container { width: min(1140px, 92%); margin-inline: auto; }
+section { padding: 5rem 0; position: relative; }
+.section-title { text-align: center; margin-bottom: 3rem; }
+.section-title p { max-width: 560px; margin: 0 auto; color: var(--brown); }
+.eyebrow {
+  display: inline-block; color: var(--burgundy); font-weight: 600;
+  letter-spacing: .25em; text-transform: uppercase; font-size: .8rem; margin-bottom: .6rem;
+}
+.eyebrow::before, .eyebrow::after { content: "—"; margin: 0 .6rem; opacity: .6; }
+
+/* ---------- Header / Nav ---------- */
+header.site-header {
+  background: rgba(58,35,24,.96); backdrop-filter: blur(8px);
+  position: sticky; top: 0; z-index: 50;
+  border-bottom: 2px solid var(--burgundy);
+}
+.nav-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; padding: .85rem 0; }
+.logo { font-family: "Playfair Display", Georgia, serif; font-size: 1.8rem; color: var(--beige); text-decoration: none; font-weight: 700; letter-spacing: .02em; }
+.logo span { color: var(--burgundy); background: var(--beige); border-radius: 50%; display: inline-block; width: .38em; height: .38em; margin-left: .12em; }
+nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem; }
+nav a {
+  display: block; padding: .5rem 1.1rem; border-radius: 999px;
+  color: var(--beige); text-decoration: none; font-weight: 500; font-size: .95rem;
+  transition: background .25s, color .25s, transform .25s;
+}
+nav a:hover, nav a:focus-visible { background: var(--burgundy); color: var(--beige); transform: translateY(-2px); }
+nav a.active { background: var(--beige); color: var(--brown-deep); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block; padding: .9rem 2rem; border-radius: 999px;
+  background: var(--burgundy); color: var(--beige); text-decoration: none;
+  font-weight: 600; border: 2px solid var(--burgundy); cursor: pointer;
+  font-family: inherit; font-size: 1rem;
+  box-shadow: 0 8px 20px rgba(58,35,24,.3);
+  transition: background .25s, transform .25s, color .25s, box-shadow .25s;
+}
+.btn:hover, .btn:focus-visible { background: var(--burgundy-deep); border-color: var(--burgundy-deep); color: var(--beige); transform: translateY(-3px); box-shadow: 0 14px 28px rgba(58,35,24,.4); }
+.btn.outline { background: transparent; color: var(--beige); border-color: var(--beige); box-shadow: none; }
+.btn.outline:hover, .btn.outline:focus-visible { background: var(--beige); color: var(--burgundy); border-color: var(--beige); }
+.btn.light { background: var(--beige); color: var(--burgundy); border-color: var(--beige); }
+.btn.light:hover, .btn.light:focus-visible { background: var(--beige-light); color: var(--burgundy-deep); border-color: var(--beige-light); }
+
+/* ---------- Hero ---------- */
+.hero {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(243,230,211,.12), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(0,0,0,.25), transparent 50%),
+    linear-gradient(135deg, var(--burgundy-deep), var(--burgundy));
+  color: var(--beige); padding: 5.5rem 0 8rem; overflow: hidden;
+}
+.hero::before {            /* subtle dotted texture */
+  content: ""; position: absolute; inset: 0; opacity: .12;
+  background-image: radial-gradient(var(--beige) 1.2px, transparent 1.2px);
+  background-size: 28px 28px;
+}
+.hero-inner { display: flex; align-items: center; gap: 3rem; position: relative; }
+.hero-text { flex: 1 1 52%; }
+.hero-text h1 { color: var(--beige); margin-bottom: 1.2rem; }
+.hero-text h1 em { font-style: italic; display: block; color: var(--beige-deep); position: relative; }
+.hero-text h1 em::after {
+  content: ""; display: block; height: 6px; width: 140px; margin-top: .5rem;
+  background: var(--beige); border-radius: 6px;
+}
+.hero-text p { font-size: 1.1rem; margin-bottom: 2rem; max-width: 500px; color: var(--beige-light); }
+.hero-image { flex: 1 1 48%; max-width: 520px; filter: drop-shadow(0 28px 40px rgba(0,0,0,.45)); }
+.hero .btn + .btn { margin-left: .6rem; }
+.tag {
+  display: inline-block; border: 1.5px solid var(--beige); color: var(--beige);
+  padding: .3rem 1.1rem; border-radius: 999px; font-size: .8rem; margin-bottom: 1.2rem;
+  letter-spacing: .2em; text-transform: uppercase;
+}
+.hero-stats { display: flex; gap: 2.2rem; margin-top: 2.5rem; flex-wrap: wrap; }
+.hero-stats div strong { display: block; font-family: "Playfair Display", Georgia, serif; font-size: 2rem; color: var(--beige); line-height: 1; }
+.hero-stats div span { font-size: .85rem; color: var(--beige-deep); }
+
+/* entrance animation */
+.hero-text > * { animation: fadeUp .9s both; }
+.hero-text > *:nth-child(2) { animation-delay: .15s; }
+.hero-text > *:nth-child(3) { animation-delay: .3s; }
+.hero-text > *:nth-child(4) { animation-delay: .45s; }
+.hero-text > *:nth-child(5) { animation-delay: .6s; }
+.hero-image { animation: zoomIn 1.1s both .2s; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+@keyframes zoomIn { from { opacity: 0; transform: scale(.85) rotate(-4deg); } to { opacity: 1; transform: none; } }
+
+/* wave divider */
+.wave { position: absolute; left: 0; bottom: -1px; width: 100%; height: 90px; display: block; }
+.wave path { fill: var(--beige-light); }
+.wave.to-beige path { fill: var(--beige); }
+.wave.to-brown path { fill: var(--brown-deep); }
+
+/* ---------- Marquee ribbon ---------- */
+.marquee { background: var(--brown-deep); color: var(--beige); overflow: hidden; padding: 1rem 0; border-block: 3px solid var(--burgundy); }
+.marquee-track { display: flex; gap: 2.5rem; width: max-content; animation: scroll 28s linear infinite; font-family: "Playfair Display", Georgia, serif; font-size: 1.5rem; font-style: italic; }
+.marquee-track span::after { content: "✦"; margin-left: 2.5rem; color: var(--burgundy); filter: brightness(1.8); }
+@keyframes scroll { to { transform: translateX(-50%); } }
+
+/* ---------- Story / intro ---------- */
+.intro { background: var(--beige); }
+.intro-inner { display: flex; align-items: center; gap: 3.5rem; }
+.intro-inner > div { flex: 1 1 50%; }
+.intro p { margin-bottom: 1rem; }
+.quote-box {
+  background: linear-gradient(145deg, var(--burgundy), var(--burgundy-deep)); color: var(--beige);
+  border-radius: 28px 28px 28px 80px; padding: 3rem 2.4rem; position: relative;
+  font-family: "Playfair Display", Georgia, serif; font-size: 1.6rem; font-style: italic;
+  box-shadow: 0 20px 40px rgba(90,20,33,.35);
+}
+.quote-box::before { content: "“"; position: absolute; top: -.1em; left: .25em; font-size: 7rem; color: var(--beige); opacity: .25; line-height: 1; }
+.quote-box small { display: block; margin-top: 1rem; font-family: "Poppins", sans-serif; font-style: normal; font-size: .9rem; color: var(--beige-deep); }
+
+/* ---------- Cards ---------- */
+.cards { display: flex; flex-wrap: wrap; gap: 1.8rem; }
+.card {
+  flex: 1 1 260px; background: #fff; border-radius: var(--radius);
+  padding: 2.4rem 1.8rem; text-align: center; position: relative; overflow: hidden;
+  box-shadow: 0 10px 28px rgba(58,35,24,.12);
+  transition: transform .35s, box-shadow .35s;
+}
+.card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: var(--burgundy); transition: height .35s; }
+.card:hover { transform: translateY(-10px); box-shadow: 0 22px 40px rgba(58,35,24,.22); }
+.card:hover::before { height: 100%; }
+.card > * { position: relative; transition: color .35s; }
+.card:hover h3, .card:hover p { color: var(--beige); }
+.card .icon {
+  width: 78px; height: 78px; margin: 0 auto 1rem; border-radius: 50%;
+  display: grid; place-items: center; font-size: 2.2rem;
+  background: var(--beige); border: 2px dashed var(--burgundy);
+}
+
+/* ---------- Signature drinks ---------- */
+.drinks { background: var(--brown-deep); }
+.drinks .section-title h2 { color: var(--beige); }
+.drinks .section-title p { color: var(--beige-deep); }
+.drinks .eyebrow { color: var(--beige-deep); }
+.drink-grid { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.drink {
+  flex: 1 1 230px; background: var(--brown); border: 1px solid rgba(243,230,211,.2);
+  border-radius: var(--radius); padding: 1.8rem 1.4rem; text-align: center; color: var(--beige);
+  transition: transform .3s, background .3s;
+}
+.drink:hover { transform: translateY(-8px) rotate(-1deg); background: var(--burgundy); }
+.drink .emoji { font-size: 3rem; display: block; margin-bottom: .6rem; }
+.drink h3 { color: var(--beige); }
+.drink p { font-size: .9rem; color: var(--beige-deep); margin-bottom: .8rem; }
+.drink .price { display: inline-block; background: var(--beige); color: var(--burgundy); font-weight: 700; padding: .2rem 1rem; border-radius: 999px; }
+
+/* ---------- Picks + Hours ---------- */
+.two-col { display: flex; flex-wrap: wrap; gap: 3rem; }
+.two-col > div { flex: 1 1 340px; }
+.picks { list-style: none; }
+.picks li { display: flex; align-items: baseline; gap: .6rem; padding: .85rem 0; }
+.picks li span:first-child { font-weight: 500; }
+.picks li::after { content: ""; order: 2; flex: 1; border-bottom: 2px dotted var(--brown); opacity: .5; }
+.picks li span:last-child { order: 3; font-weight: 700; color: var(--burgundy); white-space: nowrap; }
+.link-more { display: inline-block; margin-top: 1rem; font-weight: 600; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: 0 10px 28px rgba(58,35,24,.12); }
+caption { text-align: left; font-family: "Playfair Display", Georgia, serif; font-size: 1.4rem; color: var(--brown); padding-bottom: .7rem; }
+th, td { padding: 1rem 1.1rem; text-align: left; }
+thead th { background: var(--burgundy); color: var(--beige); }
+tbody tr:nth-child(even) { background: var(--beige); }
+tbody tr { transition: background .25s; }
+tbody tr:hover { background: var(--beige-deep); }
+
+/* ---------- Call to action ---------- */
+.cta { background: var(--burgundy); color: var(--beige); text-align: center; padding: 7rem 0 6rem; overflow: hidden; }
+.cta::before { content: "December"; position: absolute; inset: 0; display: grid; place-items: center; font-family: "Playfair Display", Georgia, serif; font-size: clamp(6rem, 20vw, 16rem); font-weight: 700; color: var(--beige); opacity: .07; pointer-events: none; }
+.cta .container { position: relative; }
+.cta h2 { color: var(--beige); }
+.cta p { max-width: 520px; margin: 0 auto 1.8rem; }
+.cta .wave { top: -1px; bottom: auto; transform: rotate(180deg); }
+.cta .wave path { fill: var(--beige); }
+
+/* ---------- Forms (for the Contact page team) ---------- */
+.form { display: flex; flex-direction: column; gap: 1rem; max-width: 560px; }
+.form label { font-weight: 600; color: var(--brown); }
+.form input, .form select, .form textarea {
+  width: 100%; padding: .8rem 1rem; border: 2px solid var(--beige-deep);
+  border-radius: 12px; background: #fff; font-family: inherit; font-size: 1rem; color: var(--brown-deep);
+  transition: border-color .25s, box-shadow .25s;
+}
+.form input:hover, .form select:hover, .form textarea:hover { border-color: var(--brown); }
+.form input:focus, .form select:focus, .form textarea:focus { outline: none; border-color: var(--burgundy); box-shadow: 0 0 0 4px rgba(123,30,46,.2); }
+
+/* ---------- Footer ---------- */
+footer.site-footer { background: var(--brown-deep); color: var(--beige-deep); padding: 4rem 0 1.5rem; border-top: 4px solid var(--burgundy); }
+.footer-inner { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; }
+.footer-inner > div { flex: 1 1 220px; }
+.site-footer h3 { color: var(--beige); font-size: 1.15rem; margin-bottom: .6rem; }
+.site-footer a { color: var(--beige); text-decoration-color: var(--burgundy); text-underline-offset: 4px; }
+.site-footer a:hover { color: #fff; }
+.site-footer ul { list-style: none; }
+.copyright { text-align: center; border-top: 1px solid var(--brown); margin-top: 2.5rem; padding-top: 1.2rem; font-size: .9rem; }
+
+/* ---------- Scroll reveal (modern browsers; others just show content) ---------- */
+@supports (animation-timeline: view()) {
+  .reveal { animation: fadeUp both linear; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 800px) {
+  section { padding: 3.5rem 0; }
+  .hero { padding: 3rem 0 6rem; }
+  .hero-inner, .intro-inner { flex-direction: column; gap: 2.2rem; }
+  .hero-text, .hero-image, .intro-inner > div { flex-basis: auto; width: 100%; }
+  .hero-image { max-width: 380px; margin-inline: auto; }
+  .nav-bar { justify-content: center; }
+  nav ul { justify-content: center; }
+  .hero .btn + .btn { margin-left: 0; margin-top: .7rem; }
+  .wave { height: 50px; }
+  .quote-box { font-size: 1.3rem; padding: 2.4rem 1.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+</style>
+</head>
+<body id="top">
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="logo" href="index.html">December<span></span></a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a class="active" href="index.html" aria-current="page">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact / Reservation</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <span class="tag">Coffee &amp; Bakes</span>
+          <h1 id="hero-title">Where every cup feels like <em>December</em></h1>
+          <p>Freshly roasted coffee, handmade desserts and a cozy corner waiting just for you. Come in, slow down and stay a while.</p>
+          <div>
+            <a class="btn light" href="menu.html">View Our Menu</a>
+            <a class="btn outline" href="contact.html">Book a Table</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>25+</strong><span>Coffee &amp; tea drinks</span></div>
+            <div><strong>100%</strong><span>Freshly baked daily</span></div>
+            <div><strong>7 days</strong><span>Open every week</span></div>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgODAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idCI+CiAgPHRpdGxlIGlkPSJ0Ij5BbmltYXRlZCBpbGx1c3RyYXRpb24gb2YgYSBzdGVhbWluZyBjb2ZmZWUgY3VwIG9uIGEgc2F1Y2VyIHdpdGggY29mZmVlIGJlYW5zPC90aXRsZT4KICA8c3R5bGU+CiAgICAuc3RlYW17ZmlsbDpub25lO3N0cm9rZTojRjNFNkQzO3N0cm9rZS13aWR0aDoxMjtzdHJva2UtbGluZWNhcDpyb3VuZDtzdHJva2UtZGFzaGFycmF5OjE0MDthbmltYXRpb246cmlzZSAzLjJzIGVhc2UtaW4tb3V0IGluZmluaXRlfQogICAgLnMye2FuaW1hdGlvbi1kZWxheTouNnN9LnMze2FuaW1hdGlvbi1kZWxheToxLjJzfQogICAgQGtleWZyYW1lcyByaXNlezAle3N0cm9rZS1kYXNob2Zmc2V0OjE0MDtvcGFjaXR5OjA7dHJhbnNmb3JtOnRyYW5zbGF0ZVkoMjBweCl9NDAle29wYWNpdHk6Ljk1fTEwMCV7c3Ryb2tlLWRhc2hvZmZzZXQ6LTE0MDtvcGFjaXR5OjA7dHJhbnNmb3JtOnRyYW5zbGF0ZVkoLTI0cHgpfX0KICAgIC5yaW5ne3RyYW5zZm9ybS1vcmlnaW46NDAwcHggNDAwcHg7YW5pbWF0aW9uOnNwaW4gNDBzIGxpbmVhciBpbmZpbml0ZX0KICAgIEBrZXlmcmFtZXMgc3Bpbnt0b3t0cmFuc2Zvcm06cm90YXRlKDM2MGRlZyl9fQogICAgLmJlYW57YW5pbWF0aW9uOmZsb2F0IDVzIGVhc2UtaW4tb3V0IGluZmluaXRlfQogICAgLmIye2FuaW1hdGlvbi1kZWxheToxc30uYjN7YW5pbWF0aW9uLWRlbGF5OjJzfS5iNHthbmltYXRpb24tZGVsYXk6M3N9CiAgICBAa2V5ZnJhbWVzIGZsb2F0ezAlLDEwMCV7dHJhbnNmb3JtOnRyYW5zbGF0ZVkoMCl9NTAle3RyYW5zZm9ybTp0cmFuc2xhdGVZKC0xNHB4KX19CiAgPC9zdHlsZT4KICA8Y2lyY2xlIGN4PSI0MDAiIGN5PSI0MDAiIHI9IjM2MCIgZmlsbD0iIzdCMUUyRSIvPgogIDxjaXJjbGUgY3g9IjQwMCIgY3k9IjQwMCIgcj0iMzAwIiBmaWxsPSIjOEUyQTNCIi8+CiAgPGNpcmNsZSBjbGFzcz0icmluZyIgY3g9IjQwMCIgY3k9IjQwMCIgcj0iMzM1IiBmaWxsPSJub25lIiBzdHJva2U9IiNGM0U2RDMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iNCAxNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGVsbGlwc2UgY3g9IjQwMCIgY3k9IjU5OCIgcng9IjI1MCIgcnk9IjQyIiBmaWxsPSIjM0EyMzE4Ii8+CiAgPGVsbGlwc2UgY3g9IjQwMCIgY3k9IjU4NCIgcng9IjI1MCIgcnk9IjQyIiBmaWxsPSIjNUIzQTI5Ii8+CiAgPGVsbGlwc2UgY3g9IjQwMCIgY3k9IjU3OCIgcng9IjE3MCIgcnk9IjI2IiBmaWxsPSIjM0EyMzE4IiBvcGFjaXR5PSIuNSIvPgogIDxwYXRoIGQ9Ik0yNDUgMzYwaDMxMHYxMzBjMCA3MC01NSAxMDgtMTU1IDEwOHMtMTU1LTM4LTE1NS0xMDh6IiBmaWxsPSIjRjNFNkQzIi8+CiAgPHBhdGggZD0iTTI0NSA0NDBoMzEwdjUwYzAgNzAtNTUgMTA4LTE1NSAxMDhzLTE1NS0zOC0xNTUtMTA4eiIgZmlsbD0iI0UyQ0RCMCIvPgogIDxwYXRoIGQ9Ik01NTUgMzkyaDM2YzQwIDAgNDAgODIgMCA4MmgtNDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0YzRTZEMyIgc3Ryb2tlLXdpZHRoPSIyNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGVsbGlwc2UgY3g9IjQwMCIgY3k9IjM2MCIgcng9IjE1NSIgcnk9IjMwIiBmaWxsPSIjM0EyMzE4Ii8+CiAgPGVsbGlwc2UgY3g9IjQwMCIgY3k9IjM2MyIgcng9IjEzMiIgcnk9IjIxIiBmaWxsPSIjNUIzQTI5Ii8+CiAgPHBhdGggZD0iTTM0NSAzNjBxNTUtMTQgMTEwIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdCMUUyRSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii44Ii8+CiAgPHBhdGggY2xhc3M9InN0ZWFtIiBkPSJNMzUwIDMwMGMtMzQtMzYgMzQtNTggMC05NiIvPgogIDxwYXRoIGNsYXNzPSJzdGVhbSBzMiIgZD0iTTQxMCAzMDBjLTM0LTM2IDM0LTU4IDAtOTYiLz4KICA8cGF0aCBjbGFzcz0ic3RlYW0gczMiIGQ9Ik00NzAgMzAwYy0zNC0zNiAzNC01OCAwLTk2Ii8+CiAgPGcgZmlsbD0iIzNBMjMxOCI+CiAgICA8ZyBjbGFzcz0iYmVhbiI+PGVsbGlwc2UgY3g9IjEzMCIgY3k9IjU2MCIgcng9IjMwIiByeT0iMTgiIHRyYW5zZm9ybT0icm90YXRlKC0yOCAxMzAgNTYwKSIvPjxwYXRoIGQ9Ik0xMDggNTY2cTIyLTE4IDQ0LTEyIiBzdHJva2U9IiNGM0U2RDMiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIvPjwvZz4KICAgIDxnIGNsYXNzPSJiZWFuIGIyIj48ZWxsaXBzZSBjeD0iMTkwIiBjeT0iNjQwIiByeD0iMzAiIHJ5PSIxOCIgdHJhbnNmb3JtPSJyb3RhdGUoMjIgMTkwIDY0MCkiLz48cGF0aCBkPSJNMTY4IDY0NnEyMi0xOCA0NC0xMiIgc3Ryb2tlPSIjRjNFNkQzIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz48L2c+CiAgICA8ZyBjbGFzcz0iYmVhbiBiMyI+PGVsbGlwc2UgY3g9IjY2MCIgY3k9IjI1MCIgcng9IjMwIiByeT0iMTgiIHRyYW5zZm9ybT0icm90YXRlKDM1IDY2MCAyNTApIi8+PHBhdGggZD0iTTYzOCAyNTZxMjItMTggNDQtMTIiIHN0cm9rZT0iI0YzRTZEMyIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIi8+PC9nPgogICAgPGcgY2xhc3M9ImJlYW4gYjQiPjxlbGxpcHNlIGN4PSIxNTAiIGN5PSIyNjAiIHJ4PSIyNiIgcnk9IjE2IiB0cmFuc2Zvcm09InJvdGF0ZSgtNDAgMTUwIDI2MCkiLz48cGF0aCBkPSJNMTMwIDI2NXEyMC0xNiA0MC0xMCIgc3Ryb2tlPSIjRjNFNkQzIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz48L2c+CiAgPC9nPgo8L3N2Zz4K" alt="Animated illustration of a steaming coffee cup on a saucer surrounded by coffee beans" width="800" height="800">
+        </div>
+      </div>
+      <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c240 60 480 60 720 20s480-50 720 10v20H0z"/></svg>
+    </section>
+
+    <!-- Marquee ribbon -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Espresso</span><span>Spanish Latte</span><span>V60</span><span>Croissants</span><span>Cold Brew</span><span>Chocolate Cake</span>
+        <span>Espresso</span><span>Spanish Latte</span><span>V60</span><span>Croissants</span><span>Cold Brew</span><span>Chocolate Cake</span>
+      </div>
+    </div>
+
+    <!-- Story -->
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="container intro-inner">
+        <div class="reveal">
+          <span class="eyebrow">Our Story</span>
+          <h2 id="intro-title">Welcome to December Café</h2>
+          <p>December is a small café built around one simple idea: the best moments happen over a good cup of coffee. Our beans are carefully selected and roasted, and every drink is prepared with care.</p>
+          <p>Whether you are studying, catching up with friends or just need a quiet break, our warm burgundy corners and soft brown tones are made to feel like home.</p>
+          <a class="btn" href="about.html">Read Our Story</a>
+        </div>
+        <div class="reveal">
+          <blockquote class="quote-box">
+            Every cup is a little winter hug.
+            <small>— The December Team</small>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why December -->
+    <section aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="eyebrow">Why December</span>
+          <h2 id="why-title">Made for Cozy Moments</h2>
+          <p>A few things that make our café special.</p>
+        </div>
+        <div class="cards">
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">☕</div>
+            <h3>Specialty Coffee</h3>
+            <p>Espresso, filter and cold brew made from freshly roasted beans, every single day.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">🥐</div>
+            <h3>Fresh Bakes</h3>
+            <p>Croissants, cookies and cakes baked in small batches to pair perfectly with your drink.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">🛋️</div>
+            <h3>Cozy Atmosphere</h3>
+            <p>Soft lighting, comfy seats and a calm vibe for studying, meetings or a relaxed chat.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature drinks -->
+    <section class="drinks" aria-labelledby="drinks-title">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="eyebrow">Signature Drinks</span>
+          <h2 id="drinks-title">Our December Favorites</h2>
+          <p>The cups our guests come back for again and again.</p>
+        </div>
+        <div class="drink-grid">
+          <article class="drink reveal"><span class="emoji" aria-hidden="true">🍷</span><h3>Burgundy Latte</h3><p>Espresso, steamed milk and a rich berry-caramel touch.</p><span class="price">SAR 22</span></article>
+          <article class="drink reveal"><span class="emoji" aria-hidden="true">🥛</span><h3>Spanish Latte</h3><p>Smooth, creamy and lightly sweet. Our best seller.</p><span class="price">SAR 20</span></article>
+          <article class="drink reveal"><span class="emoji" aria-hidden="true">🫖</span><h3>V60 Filter</h3><p>Clean, bright and aromatic single-origin coffee.</p><span class="price">SAR 18</span></article>
+          <article class="drink reveal"><span class="emoji" aria-hidden="true">🍫</span><h3>Hot Chocolate</h3><p>Thick dark chocolate topped with soft marshmallows.</p><span class="price">SAR 19</span></article>
+        </div>
+        <p style="text-align:center;margin-top:2.5rem"><a class="btn light" href="menu.html">See the Full Menu</a></p>
+      </div>
+    </section>
+
+    <!-- Picks + Hours -->
+    <section class="intro" aria-labelledby="picks-title">
+      <div class="container two-col">
+        <div class="reveal">
+          <span class="eyebrow">Sweet Corner</span>
+          <h2 id="picks-title">Pair It With Something Sweet</h2>
+          <ul class="picks">
+            <li><span>Butter Croissant</span><span>SAR 12</span></li>
+            <li><span>Pistachio Cookie</span><span>SAR 10</span></li>
+            <li><span>Dark Chocolate Cake</span><span>SAR 25</span></li>
+            <li><span>Burgundy Cheesecake</span><span>SAR 28</span></li>
+            <li><span>Cinnamon Roll</span><span>SAR 15</span></li>
+          </ul>
+          <a class="link-more" href="menu.html">Explore the menu &rarr;</a>
+        </div>
+        <div id="hours" class="reveal">
+          <table>
+            <caption>Opening Hours</caption>
+            <thead>
+              <tr><th scope="col">Day</th><th scope="col">Hours</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Sunday – Thursday</td><td>7:00 AM – 12:00 AM</td></tr>
+              <tr><td>Friday</td><td>1:00 PM – 1:00 AM</td></tr>
+              <tr><td>Saturday</td><td>8:00 AM – 1:00 AM</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to action -->
+    <section class="cta" aria-labelledby="cta-title">
+      <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c240 60 480 60 720 20s480-50 720 10v20H0z"/></svg>
+      <div class="container">
+        <span class="eyebrow" style="color:var(--beige-deep)">Reservations</span>
+        <h2 id="cta-title">Save Your Spot at December</h2>
+        <p>Planning a get-together or a quiet study session? Reserve a table in a few seconds.</p>
+        <a class="btn light" href="contact.html">Reserve a Table</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <h3>December Café</h3>
+        <p>Coffee, bakes and cozy moments.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact / Reservation</a></li>
+          <li><a href="#hours">Opening Hours</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Find Us</h3>
+        <p>Riyadh, Saudi Arabia</p>
+        <p><a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Open Google Maps</a></p>
+        <p><a href="#top">Back to top &uarr;</a></p>
+      </div>
+    </div>
+    <p class="copyright">&copy; 2026 December Café — DGD113 Final Project</p>
+  </footer>
+
+</body>
+</html>

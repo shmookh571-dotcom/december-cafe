@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>December Café | Menu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--beige:#F3E6D3;
+--light:#FAF3E8;
+--brown:#5B3A29;
+--brown-dark:#3A2318;
+--burgundy:#7B1E2E;
+--burgundy-dark:#5A1421;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:var(--light);
+color:var(--brown-dark);
+line-height:1.6;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+header{
+background:var(--brown-dark);
+border-bottom:3px solid var(--burgundy);
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 0;
+}
+
+.logo{
+font-size:30px;
+font-family:'Playfair Display',serif;
+color:var(--beige);
+text-decoration:none;
+font-weight:bold;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:15px;
+}
+
+nav a{
+text-decoration:none;
+color:var(--beige);
+padding:10px 18px;
+border-radius:50px;
+transition:.3s;
+}
+
+nav a:hover,
+.active{
+background:var(--beige);
+color:var(--brown-dark);
+}
+
+.hero{
+background:linear-gradient(135deg,var(--burgundy-dark),var(--burgundy));
+padding:100px 20px;
+text-align:center;
+color:white;
+}
+
+.hero h1{
+font-size:60px;
+font-family:'Playfair Display',serif;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:18px;
+}
+
+.menu-links{
+display:flex;
+justify-content:center;
+gap:20px;
+padding:30px;
+flex-wrap:wrap;
+}
+
+.menu-links a{
+background:var(--burgundy);
+color:white;
+text-decoration:none;
+padding:12px 25px;
+border-radius:30px;
+transition:.3s;
+}
+
+.menu-links a:hover{
+background:var(--brown-dark);
+}
+
+.section{
+padding:70px 0;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:40px;
+}
+
+.section-title h2{
+font-size:42px;
+font-family:'Playfair Display',serif;
+color:var(--brown);
+}
+
+.menu-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:20px;
+box-shadow:0 10px 20px rgba(0,0,0,.08);
+text-align:center;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card h3{
+color:var(--burgundy);
+margin-bottom:10px;
+}
+
+.price{
+display:inline-block;
+margin-top:15px;
+padding:8px 18px;
+border-radius:30px;
+background:var(--burgundy);
+color:white;
+font-weight:bold;
+}
+
+.specials{
+background:white;
+width:90%;
+max-width:800px;
+margin:40px auto;
+padding:30px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.specials h2{
+text-align:center;
+margin-bottom:20px;
+color:var(--brown);
+}
+
+.specials ul{
+padding-left:25px;
+}
+
+.specials li{
+margin-bottom:10px;
+}
+
+table{
+width:100%;
+background:white;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th{
+background:var(--burgundy);
+color:white;
+padding:15px;
+}
+
+td{
+padding:15px;
+text-align:center;
+border:1px solid #ddd;
+}
+
+.table-section{
+padding:60px 0;
+}
+
+footer{
+background:var(--brown-dark);
+color:var(--beige);
+text-align:center;
+padding:30px;
+margin-top:50px;
+border-top:3px solid var(--burgundy);
+}
+
+footer a{
+color:var(--beige);
+font-weight:bold;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:40px;
+}
+
+.navbar{
+flex-direction:column;
+gap:15px;
+}
+
+nav ul{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="container navbar">
+
+<a href="index.html" class="logo">December</a>
+
+<nav>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="menu.html" class="active">Menu</a></li>
+<li><a href="about.html">About Us</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+
+</div>
+
+</header>
+
+<section class="hero">
+<h1>Our Menu</h1>
+<p>Fresh coffee, cold drinks, desserts and bakery made with love.</p>
+</section>
+
+<!-- Anchor Links -->
+
+<div class="menu-links">
+<a href="#coffee">Coffee & Cold Drinks</a>
+<a href="#desserts">Desserts & Bakery</a>
+</div>
+
+<!-- List Requirement -->
+
+<div class="specials">
+
+<h2>Why Choose December Café?</h2>
+
+<ul>
+<li>Freshly brewed coffee every day</li>
+<li>Premium quality ingredients</li>
+<li>Fresh bakery and desserts</li>
+<li>Comfortable atmosphere</li>
+<li>Friendly customer service</li>
+</ul>
+
+</div>
+
+<!-- Coffee Section -->
+
+<section id="coffee" class="section">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Coffee & Cold Drinks</h2>
+</div>
+
+<div class="menu-grid">
+
+<div class="card">
+<h3>Espresso</h3>
+<p>Rich and bold espresso shot.</p>
+<div class="price">SAR 12</div>
+</div>
+
+<div class="card">
+<h3>Spanish Latte</h3>
+<p>Sweet and creamy customer favorite.</p>
+<div class="price">SAR 20</div>
+</div>
+
+<div class="card">
+<h3>V60</h3>
+<p>Specialty hand-brewed coffee.</p>
+<div class="price">SAR 18</div>
+</div>
+
+<div class="card">
+<h3>Cold Brew</h3>
+<p>Slow brewed coffee served cold.</p>
+<div class="price">SAR 19</div>
+</div>
+
+<div class="card">
+<h3>Iced Matcha</h3>
+<p>Premium matcha served chilled.</p>
+<div class="price">SAR 23</div>
+</div>
+
+<div class="card">
+<h3>Smoothie</h3>
+<p>Fresh blended fruit smoothie.</p>
+<div class="price">SAR 20</div>
+</div>
+
+<div class="card">
+<h3>Iced Hibiscus</h3>
+<p>Refreshing hibiscus drink served cold.</p>
+<div class="price">SAR 16</div>
+</div>
+
+<div class="card">
+<h3>Caramel Macchiato</h3>
+<p>Espresso with rich caramel flavor.</p>
+<div class="price">SAR 22</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Desserts Section -->
+
+<section id="desserts" class="section">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Desserts & Bakery</h2>
+</div>
+
+<div class="menu-grid">
+
+<div class="card">
+<h3>Cheesecake</h3>
+<p>Creamy cheesecake with berry sauce.</p>
+<div class="price">SAR 28</div>
+</div>
+
+<div class="card">
+<h3>Chocolate Cake</h3>
+<p>Rich dark chocolate cake.</p>
+<div class="price">SAR 25</div>
+</div>
+
+<div class="card">
+<h3>Cinnamon Roll</h3>
+<p>Fresh baked cinnamon roll.</p>
+<div class="price">SAR 15</div>
+</div>
+
+<div class="card">
+<h3>Pistachio Cookie</h3>
+<p>Soft cookie with pistachio pieces.</p>
+<div class="price">SAR 10</div>
+</div>
+
+<div class="card">
+<h3>Raspberry Cheesecake</h3>
+<p>Creamy cheesecake topped with raspberry sauce.</p>
+<div class="price">SAR 24</div>
+</div>
+
+<div class="card">
+<h3>Strawberry Cake</h3>
+<p>Soft strawberry cake with fresh cream.</p>
+<div class="price">SAR 24</div>
+</div>
+
+<div class="card">
+<h3>Croissant</h3>
+<p>Fresh butter croissant.</p>
+<div class="price">SAR 12</div>
+</div>
+
+<div class="card">
+<h3>Blueberry Muffin</h3>
+<p>Soft muffin with blueberries.</p>
+<div class="price">SAR 14</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Table Requirement -->
+
+<section class="table-section">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Popular Items</h2>
+</div>
+
+<table>
+
+<tr>
+<th>Item</th>
+<th>Category</th>
+<th>Price</th>
+</tr>
+
+<tr>
+<td>Spanish Latte</td>
+<td>Coffee</td>
+<td>SAR 20</td>
+</tr>
+
+<tr>
+<td>Iced Matcha</td>
+<td>Cold Drink</td>
+<td>SAR 23</td>
+</tr>
+
+<tr>
+<td>Cheesecake</td>
+<td>Dessert</td>
+<td>SAR 28</td>
+</tr>
+
+<tr>
+<td>Strawberry Cake</td>
+<td>Bakery</td>
+<td>SAR 24</td>
+</tr>
+
+</table>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>
+Follow us on
+<a href="https://www.instagram.com" target="_blank">Instagram</a>
+</p>
+
+<br>
+
+<p>© 2026 December Café. All Rights Reserved.</p>
+
+</footer>
+
+</body>
+</html>
